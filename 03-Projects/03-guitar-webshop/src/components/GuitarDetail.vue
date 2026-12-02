@@ -32,7 +32,7 @@ defineProps({
             <h2 style="font-family: 'Raleway';">{{ title }}</h2>
         </div>
         <div class="content">
-            <p lang="en" style="border-left: 3px solid; padding-left:10px; hyphens: auto;text-align: justify;">{{ description }}</p>
+            <p lang="en" style="border-left: 3px solid; padding-left:20px; hyphens: auto;text-align: justify;">{{ description }}</p>
             <p style="font-size: 20px;">Price: <span style="font-weight: 700;font-size: 25px">$ {{ price }}</span></p>
             <p >{{ "⭐".repeat(rate) }} {{ "✩".repeat(5-rate) }}  [{{ rate }}]</p>
             <p style="color:green; font-size: 24px" v-if="stock > 5">In stock</p>

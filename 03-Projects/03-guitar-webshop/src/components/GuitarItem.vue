@@ -32,7 +32,7 @@ defineProps({
 
 .container {
     display:flex;
-    gap: 25px;
+    gap: 20px;
     margin-bottom:50px;
     box-shadow: black 0.11px 0.11px 5px;
     border-radius: 10px;
