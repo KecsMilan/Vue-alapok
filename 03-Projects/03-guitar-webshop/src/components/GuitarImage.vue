@@ -13,7 +13,7 @@ defineProps({
 
 <style scoped>
 .guitar_image {
-    height: 100px;
+    height: 330px;
     padding-left: 10px;
 }
 </style>

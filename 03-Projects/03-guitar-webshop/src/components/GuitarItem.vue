@@ -18,15 +18,24 @@ defineProps({
             <GuitarImage :title="guitar.title"/>
         </div>
         <div class="right-column">
-            <GuitarDetail :title="guitar.title" :price="guitar.price"/>
+            <GuitarDetail 
+            :title="guitar.title" 
+            :price="guitar.price" 
+            :description="guitar.description"
+            :rate="guitar.rating"
+            :stock="guitar.stock"/>
         </div>
     </div>
 </template>
 
 <style scoped>
+
 .container {
     display:flex;
     gap: 25px;
+    margin-bottom:50px;
+    box-shadow: black 0.11px 0.11px 5px;
+    border-radius: 10px;
 }
 
 .left-column {
@@ -34,4 +43,10 @@ defineProps({
     align-items: center;
     justify-content: center;
 }
+
+.right-column {
+    width: 500px;
+    padding-right:30px;
+}
+
 </style>

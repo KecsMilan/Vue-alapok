@@ -12,10 +12,19 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class="guitars">
-        <GuitarItem v-for="guitar in guitars" :key="guitar.id" :guitar="guitar"/>
+    <div class="wrapper">
+        <div class="guitars">
+            <GuitarItem v-for="guitar in guitars" :key="guitar.id" :guitar="guitar"/>
+        </div>
     </div>
 </template>
 
 <style scoped>
+
+.wrapper {
+    display:flex;
+    align-items: center;
+    justify-content: center;
+}
+
 </style>
