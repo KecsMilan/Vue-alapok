@@ -1,5 +1,7 @@
 <script setup>
 
+import CartButton from './CartButton.vue';
+
 defineProps({
     title: {
         type: String,
@@ -39,6 +41,7 @@ defineProps({
             <p style="color:orange; font-size: 24px" v-if="stock < 3 && stock > 0">Last chance, only {{ stock }} left</p>
             <p style="color:red; font-size: 24px" v-if="stock <= 0">Out of stock</p>
         </div>
+        <CartButton/>
     </div>
 </template>
 

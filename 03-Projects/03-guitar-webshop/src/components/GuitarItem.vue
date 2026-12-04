@@ -34,7 +34,7 @@ defineProps({
     display:flex;
     gap: 20px;
     margin-bottom:50px;
-    box-shadow: black 0.11px 0.11px 5px;
+    box-shadow: rgba(4, 101, 167,0.33) 0.11px 0.11px 5px;
     border-radius: 10px;
 }
 
