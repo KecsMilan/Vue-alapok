@@ -1,15 +1,25 @@
 <script setup>
 
-import { ref } from 'vue'
+import { ref, watch } from 'vue'
 
-defineProps({
+const props = defineProps({
     guitar:{
-        type: String,
+        type: Object,
         required: true
     }
 })
 
 const count = ref(0)
+
+watch(count, () => {
+    const minCount = 0
+    const maxCount = props.guitar.stock
+    if(count.value < minCount){
+        count.value = minCount
+    } else if (count.value > maxCount) {
+        count.value = maxCount
+    }
+})
 
 const handleDecrease = () => {
     if(count.value > 0) count.value--;
@@ -27,28 +37,31 @@ const handleCartButtonClick = () => {
 
 <template>
 <div class="cart">
-    <div class="cartManage">
+    <div class="amountManage">
         <button id="minus" @click="handleDecrease()">-</button>
         <input v-model="count" type="text" name="" id="">
         <button id="plus" @click="handleIncrease()">+</button>
     </div>
-</div>
-<div class="cartAdd">
-    <button id="add-to-cart" @click=handleCartButtonClick()>Add to cart</button>
+    <div class="cartAdd">
+        <button id="add-to-cart" @click=handleCartButtonClick()>Add to cart</button>
+    </div>
 </div>
 </template>
 
 <style scoped>
 
-.cartManage button {
-
+.cart {
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
 input {
     width: 5ch;
     padding: 0.5rem;
     border: 0px;
-    text-align: center; 
+    text-align: center;
+    font-size: 15px; 
 }
 
 #minus {
@@ -66,6 +79,7 @@ input {
     font-size:20px;
     text-align: center;
     font-weight: bold;
+    cursor: pointer;
 }
 
 button {
@@ -74,13 +88,21 @@ button {
 }
 
 #add-to-cart {
-    margin-top:20px;
     width: 120px;
     background-color: rgb(8, 126, 236);
     color: white;
     border: 0px;
     padding:10px;
-    font-size:16px
+    font-size:16px;
+    margin-left: 40px;
+    transition: box-shadow 0.33s, transform 0.33s;
 }
+
+#add-to-cart:hover {
+    box-shadow: rgba(4, 101, 167,0.68) 0.21px 0.21px 7px;
+    transform: scale(1.03);
+    cursor:pointer
+}
+
 
 </style>

@@ -19,11 +19,7 @@ defineProps({
         </div>
         <div class="right-column">
             <GuitarDetail 
-            :title="guitar.title" 
-            :price="guitar.price" 
-            :description="guitar.description"
-            :rate="guitar.rating"
-            :stock="guitar.stock"/>
+            :guitar="guitar"/>
         </div>
     </div>
 </template>
@@ -47,6 +43,7 @@ defineProps({
 .right-column {
     width: 500px;
     padding-right:30px;
+    overflow-y: auto;
 }
 
 </style>
